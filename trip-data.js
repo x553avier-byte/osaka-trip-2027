@@ -509,34 +509,19 @@ window.TRIP_CONFIG = {
     }
   ],
 
-  // 7. 🧭 迷路求救頁一鍵導航據點（Google Maps 連結）
+  // 7. 🧭 迷路求救頁一鍵導航據點（Google Maps 連結 ＋ 給司機看大字地址卡）
   sosPlaces: [
-    {
-      title: "🚉 南海難波車站 (Namba Sta.)",
-      badge: "交通樞紐",
-      badgeStyle: "",
-      desc: "往返關西機場、臨空城、日本橋公寓最近大站",
-      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Nankai+Namba+Station+Osaka&travelmode=transit",
-      btnLabel: "🚶/🚆 導航去難波車站",
-      btnClass: "sdv-btn-green"
-    },
-    {
-      title: "🚉 大阪梅田車站 (Osaka-Umeda)",
-      badge: "Day 4 會合點",
-      badgeStyle: "",
-      desc: "大丸梅田 13F 寶可夢/任天堂、阪急電車總站",
-      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Osaka-Umeda+Station&travelmode=transit",
-      btnLabel: "🚶/🚆 導航去梅田車站",
-      btnClass: "sdv-btn-green"
-    },
     {
       title: "🏠 Day 1~5 飯店：日本橋 ASOBO 公寓",
       badge: "1/21 - 1/26",
       badgeStyle: "background:#b86f09;",
       cardBorder: "var(--gold-deep)",
-      desc: "📍 〒556-0005 大阪府大阪市浪速區日本橋 3-1-17<br/><span style=\"color:var(--ink-muted);\">ASOBO OSAKA Nipponbashi Apartment｜TEL: +81-6-6649-3888</span>",
+      desc: "📍 〒556-0005 大阪府大阪市浪速区日本橋 3-1-17<br/><span style=\"color:var(--ink-muted);\">ASOBO OSAKA Nipponbashi Apartment｜TEL: +81-6-6649-3888</span>",
+      jpName: "ASOBO OSAKA 日本橋",
+      jpAddr: "〒556-0005 大阪府大阪市浪速区日本橋 3-1-17",
+      tel: "06-6649-3888",
       mapUrl: "https://www.google.com/maps/dir/?api=1&destination=3-1-17+Nipponbashi,+Naniwa+Ward,+Osaka&travelmode=walking",
-      btnLabel: "🏠 帶我回日本橋公寓",
+      btnLabel: "🏠 Google Maps 帶我回日本橋公寓",
       btnClass: "sdv-btn-gold"
     },
     {
@@ -544,10 +529,57 @@ window.TRIP_CONFIG = {
       badge: "1/26 - 1/27",
       badgeStyle: "background:var(--leaf-dark);",
       cardBorder: "var(--leaf-green)",
-      desc: "📍 〒598-0048 大阪府泉佐野市臨空往來北 1-23<br/><span style=\"color:var(--ink-muted);\">Henn na Resort & Spa Kansai Airport｜TEL: +81-50-5210-5300</span>",
+      desc: "📍 〒598-0048 大阪府泉佐野市りんくう往来北 1-23<br/><span style=\"color:var(--ink-muted);\">Henn na Resort & Spa Kansai Airport｜TEL: +81-50-5210-5300</span>",
+      jpName: "変なリゾート＆スパ 関西空港",
+      jpAddr: "〒598-0048 大阪府泉佐野市りんくう往来北 1-23",
+      tel: "050-5210-5300",
       mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Henn+na+Resort+%26+Spa+Kansai+Airport&travelmode=transit",
-      btnLabel: "♨️ 帶我回臨空城飯店",
+      btnLabel: "♨️ Google Maps 帶我回臨空城飯店",
       btnClass: "sdv-btn-gold"
+    },
+    {
+      title: "🚉 南海難波車站 (Nankai Namba Sta.)",
+      badge: "大阪交通樞紐",
+      badgeStyle: "",
+      desc: "往返關西機場、臨空城、勝尾寺紅線地鐵與日本橋公寓最近大站（南口步行 7 分鐘回公寓）",
+      jpName: "南海なんば駅（南海難波駅）",
+      jpAddr: "大阪府大阪市中央区難波 5-1-60",
+      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Nankai+Namba+Station+Osaka&travelmode=transit",
+      btnLabel: "🚆 導航去南海難波車站",
+      btnClass: "sdv-btn-green"
+    },
+    {
+      title: "🚉 近鐵日本橋站 ＆ 7-ELEVEN 大阪日本橋站東店",
+      badge: "1/25 集合/USJ 搭車點",
+      badgeStyle: "background:#8f3d14;",
+      desc: "1/25 劉慶華京都小團 08:00 集合點（日本橋 1-4-12）＆ 環球影城搭阪神難波線起點",
+      jpName: "セブン-イレブン 大阪日本橋駅東店（近鉄日本橋駅）",
+      jpAddr: "〒542-0073 大阪府大阪市中央区日本橋 1-4-12",
+      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=7-Eleven+Osaka+Nipponbashi+Station+East&travelmode=walking",
+      btnLabel: "🚶 導航去日本橋站 / 7-11集合點",
+      btnClass: "sdv-btn-green"
+    },
+    {
+      title: "🚉 大阪梅田車站 (Osaka-Umeda Sta.)",
+      badge: "Day 4 會合點",
+      badgeStyle: "",
+      desc: "1/24 12:15 全員會合點、大丸梅田 13F 寶可夢/任天堂旗艦店、阪急電車總站",
+      jpName: "大阪梅田駅（梅田駅）",
+      jpAddr: "大阪府大阪市北区芝田 1-1-2",
+      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Osaka-Umeda+Station&travelmode=transit",
+      btnLabel: "🚆 導航去大阪梅田車站",
+      btnClass: "sdv-btn-blue"
+    },
+    {
+      title: "🚉 臨空城車站 (Rinku Town Sta.)",
+      badge: "Day 6 & 7 樞紐",
+      badgeStyle: "",
+      desc: "臨空城 Outlet、岸和田城(11分)、土偶專線(JR) 與 1/27 去關西機場（僅 1 站 6 分鐘）",
+      jpName: "りんくうタウン駅（臨空城站）",
+      jpAddr: "大阪府泉佐野市りんくう往来北 1",
+      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Rinku+Town+Station+Osaka&travelmode=transit",
+      btnLabel: "🚆 導航去臨空城車站",
+      btnClass: "sdv-btn-blue"
     }
   ],
 
