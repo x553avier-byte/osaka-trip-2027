@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css?v=15" />
+  <link rel="stylesheet" href="theme.css?v=16" />
 </head>
 <body>
 
@@ -455,8 +455,8 @@
 
   <!-- Three.js (UMD Build) & Tavern Engine -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="trip-data.js?v=15"></script>
-  <script src="tavern.js?v=15"></script>
+  <script src="trip-data.js?v=16"></script>
+  <script src="tavern.js?v=16"></script>
 
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1004,6 +1004,7 @@
           <div class="profile-route-box">
             <h4>🗺️ ${activeM.name} 的專屬分組路線</h4>
             <div class="profile-route-line"><b>Day 4（1/24）：</b>${activeM.day4Group}</div>
+            ${activeM.day5Group ? `<div class="profile-route-line"><b>Day 5（1/25）：</b>${activeM.day5Group}</div>` : ''}
             <div class="profile-route-line"><b>Day 6（1/26）：</b>${activeM.day6Group}</div>
           </div>
 
