@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css?v=16" />
+  <link rel="stylesheet" href="theme.css?v=17" />
 </head>
 <body>
 
@@ -455,8 +455,8 @@
 
   <!-- Three.js (UMD Build) & Tavern Engine -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="trip-data.js?v=16"></script>
-  <script src="tavern.js?v=16"></script>
+  <script src="trip-data.js?v=17"></script>
+  <script src="tavern.js?v=17"></script>
 
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1990,6 +1990,64 @@
       }
     }
 
+    function renderSosAndGuide() {
+      const sosGrid = document.getElementById("sos-nav-grid");
+      const places = CFG.sosPlaces || [];
+      if (sosGrid) {
+        sosGrid.innerHTML = places.map((p, idx) => `
+          <div class="sdv-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px; ${p.cardBorder ? 'border-color:' + p.cardBorder + '; border-width:2.5px;' : ''}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+                <strong style="font-size:17px; color:var(--ink-title); line-height:1.35;">${p.title}</strong>
+                ${p.badge ? `<span class="wood-badge" style="font-size:12px; ${p.badgeStyle || ''}">${p.badge}</span>` : ''}
+              </div>
+              <div style="font-size:14.5px; color:var(--ink-main); line-height:1.5;">${p.desc}</div>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <a href="${p.mapUrl}" target="_blank" rel="noopener" class="sdv-btn ${p.btnClass || 'sdv-btn-green'} sdv-btn-sm" style="flex:1; text-align:center;">${p.btnLabel || '🧭 開啟導航'}</a>
+              ${p.jpAddr ? `<button type="button" class="sdv-btn sdv-btn-sm" onclick="showTaxiCard(${idx})">🚕 給司機看</button>` : ''}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const flightEl = document.getElementById("guide-flight-list");
+      const notes = CFG.flightNotes || [];
+      if (flightEl) {
+        flightEl.innerHTML = notes.map(n => `<li style="margin-bottom:6px; line-height:1.55;">${n}</li>`).join("");
+      }
+    }
+
+    function showTaxiCard(idx) {
+      const p = (CFG.sosPlaces || [])[idx];
+      if (!p) return;
+      openTavernDialog(
+        `<span>🚕 日本計程車／問路大字卡</span>`,
+        `<div class="sdv-card" style="background:#fffdf5; border:2.5px solid var(--crimson); padding:16px; text-align:left;">
+          <div style="font-size:15px; color:var(--crimson-dark); font-weight:bold; margin-bottom:8px;">運転手さんへ（給司機看）：ここまでお願いします</div>
+          <div style="font-size:23px; font-weight:bold; color:#111; line-height:1.4; margin-bottom:8px;">${escapeHtml(p.jpName || p.title)}</div>
+          <div style="font-size:18px; color:#222; line-height:1.5; margin-bottom:6px;">📍 ${escapeHtml(p.jpAddr || '')}</div>
+          ${p.tel ? `<div style="font-size:17px; color:#333;">📞 TEL：<b>${escapeHtml(p.tel)}</b></div>` : ''}
+        </div>`,
+        `<button class="sdv-btn sdv-btn-gold" onclick="copyTaxiCard(${idx})">📋 複製日文地址</button>
+         <a href="${p.mapUrl}" target="_blank" rel="noopener" class="sdv-btn sdv-btn-blue">🗺️ 開啟地圖導航</a>
+         <button class="sdv-btn" onclick="closeTavernDialog()">關閉</button>`
+      );
+    }
+    window.showTaxiCard = showTaxiCard;
+
+    function copyTaxiCard(idx) {
+      const p = (CFG.sosPlaces || [])[idx];
+      if (!p) return;
+      const txt = `${p.jpName || p.title}\n${p.jpAddr || ''}${p.tel ? '\nTEL: ' + p.tel : ''}`;
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("📋 已複製日文地址！");
+      }).catch(() => {
+        alert(txt);
+      });
+    }
+    window.copyTaxiCard = copyTaxiCard;
+
     function renderAll() {
       renderHud();
       renderTavernStrip();
@@ -1998,6 +2056,7 @@
       renderLuggageWeight();
       renderLoot();
       renderQuest();
+      renderSosAndGuide();
       renderFamilyRadar();
       renderCaptainDashboard();
       if (window.TavernEngine) window.TavernEngine.refreshTags();
@@ -2039,7 +2098,7 @@
           renderCaptainDashboard();
         },
         err => {
-          out.innerHTML = `⚠️ 無法取得定位（請確認手機已開啟「位置/GPS權限」）。<br/><span style="font-size:14px; color:var(--ink-muted);">你仍可直接點擊下方 4 個關鍵地點按鈕開啟 Google Maps 導航！</span>`;
+          out.innerHTML = `⚠️ 無法取得定位（請確認手機已開啟「位置/GPS權限」）。<br/><span style="font-size:14px; color:var(--ink-muted);">你仍可直接點擊下方飯店與車站按鈕開啟 Google Maps 導航，或按「🚕 給司機看」出示日文地址！</span>`;
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
