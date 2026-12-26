@@ -100,33 +100,35 @@ code {
 }
 .cinema-hero-banner img {
   width: 100%;
+  height: auto;
   display: block;
-  max-height: 220px;
+  min-height: 185px;
+  max-height: 290px;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: 50% 14%;
   filter: contrast(1.04) saturate(1.06);
 }
 .cinema-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 12, 24, 0.12) 0%, rgba(8, 12, 24, 0.45) 58%, rgba(8, 12, 24, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(8, 12, 24, 0.05) 0%, rgba(8, 12, 24, 0.18) 46%, rgba(8, 12, 24, 0.92) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 14px 16px;
+  padding: 12px 14px;
 }
 .cinema-hero-top-tag {
   position: absolute;
-  top: 10px;
-  left: 12px;
+  top: 8px;
+  left: 8px;
   background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
   color: #ffe8a3;
   border: 1.5px solid #f5c451;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
   font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  padding: 5px 10px;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  padding: 4px 8px;
   border-radius: 4px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
