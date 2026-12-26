@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2027 關西家族冒險手冊｜劇場版 1/21 - 1/27</title>
+  <title>2027 大阪家族旅遊｜1/21 - 1/27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css?v=19" />
+  <link rel="stylesheet" href="theme.css?v=20" />
 </head>
 <body>
 
@@ -112,28 +112,26 @@
     </section>
 
     <!-- =======================================================================
-         VIEW 1: PARTY & CHARACTER SELECT (預設第一頁：劇場版橫幅＋13 位成員＋個人檔案)
+         VIEW 1: PARTY & CHARACTER SELECT (預設第一頁：大阪旅遊橫幅＋13 位成員＋個人檔案)
          ======================================================================= -->
     <section id="view-party" class="view-section active">
       <div class="cinema-hero-banner">
-        <img src="avatars/day1_group.jpg?v=19" alt="2027 大阪家族旅遊劇場版 7 位勇者定裝大合照" />
+        <img src="avatars/day1_group.jpg?v=19" alt="2027 大阪家族旅遊 7 人大合照" />
         <div class="cinema-hero-overlay">
-          <span class="cinema-hero-top-tag">MISSION START!</span>
-          <div class="cinema-hero-title">2027 大阪關西遠征・劇場版冒險手冊</div>
+          <div class="cinema-hero-title">2027 大阪家族旅遊</div>
           <div class="cinema-hero-sub">
-            <span class="episode-pill">🎬 EP1–EP6 劇場版視覺同步</span>
-            <span>📅 2027/01/21 ～ 01/27 ｜ 7 位遠征勇者 ＋ 6 位台灣應援團</span>
+            <span>📅 2027/01/21 ～ 01/27 ｜ 7 位大阪遠征成員 ＋ 6 位台灣應援團</span>
           </div>
         </div>
       </div>
 
       <div class="sdv-box">
         <h2 class="section-title">
-          <span>⚔️ 關西遠征・冒險者公會名冊</span>
+          <span>⚔️ 2027 大阪旅遊・成員名冊</span>
           <span id="online-count-badge" class="wood-badge">🟢 1 / 13 人上線</span>
         </h2>
 
-        <!-- 上方：13 位劇場版成員頭像與上線狀態 -->
+        <!-- 上方：13 位成員頭像與上線狀態 -->
         <div class="sprite-plaza">
           <div id="sprite-roster" class="sprite-roster"></div>
         </div>
@@ -467,7 +465,7 @@
 
   <!-- Three.js (UMD Build) & Tavern Engine -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="trip-data.js?v=19"></script>
+  <script src="trip-data.js?v=20"></script>
   <script src="tavern.js?v=19"></script>
 
   <!-- Firebase Compat SDKs -->
@@ -1951,13 +1949,8 @@
         </div>
       ` : "";
 
-      const episodeBadgeHtml = dayData.episodeTag
-        ? `<div style="margin-bottom:8px;"><span class="episode-pill ${dayData.day === 7 ? 'mission-clear' : ''}">🎬 ${dayData.episodeTag}</span></div>`
-        : "";
-
       container.innerHTML = `
         <div class="sdv-card">
-          ${episodeBadgeHtml}
           <div style="font-size:15px; color:var(--sky-dark); font-weight:bold;">📅 2027/${dayData.date} ｜ 🏨 ${dayData.hotel}</div>
           <h3 style="margin:5px 0 11px 0; font-size:19px; color:var(--ink-title); font-family:'Noto Serif TC', serif;">${dayData.title}</h3>
 
