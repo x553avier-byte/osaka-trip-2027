@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2027 關西家族冒險手冊｜1/21 - 1/27</title>
+  <title>2027 關西家族冒險手冊｜劇場版 1/21 - 1/27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css?v=18" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css?v=19" />
 </head>
 <body>
 
-  <!-- Top Wooden HUD -->
+  <!-- Top Tactical Guild HUD -->
   <header class="hud-header">
     <div class="hud-top">
       <div class="player-badge" onclick="switchTab('party')">
         <div class="avatar-frame">
-          <img id="hud-avatar" class="avatar-img" src="sprites/yenting.gif" alt="角色走路小人" />
+          <img id="hud-avatar" class="avatar-img" src="avatars/yenting.jpg?v=19" alt="角色頭像" />
         </div>
         <div class="player-info">
           <h1>
@@ -80,7 +80,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <strong style="font-size:18px; color:var(--crimson-dark);">🏯 2027 大阪關西遠征</strong>
-                <span class="wood-badge" style="background:var(--leaf-green);">進行中</span>
+                <span class="wood-badge" style="background:rgba(34,197,94,0.22); border-color:var(--leaf-green); color:#86efac;">進行中</span>
               </div>
               <div style="font-size:14.5px; color:var(--ink-muted); margin-top:4px;">
                 2027/1/21 - 1/27 ｜ 7 位遠征團員 ＋ 6 位台灣應援團
@@ -112,16 +112,28 @@
     </section>
 
     <!-- =======================================================================
-         VIEW 1: PARTY & CHARACTER SELECT (預設第一頁：13 位家族小人＋個人檔案)
+         VIEW 1: PARTY & CHARACTER SELECT (預設第一頁：劇場版橫幅＋13 位成員＋個人檔案)
          ======================================================================= -->
     <section id="view-party" class="view-section active">
+      <div class="cinema-hero-banner">
+        <img src="avatars/day1_group.jpg?v=19" alt="2027 大阪家族旅遊劇場版 7 位勇者定裝大合照" />
+        <div class="cinema-hero-overlay">
+          <span class="cinema-hero-top-tag">MISSION START!</span>
+          <div class="cinema-hero-title">2027 大阪關西遠征・劇場版冒險手冊</div>
+          <div class="cinema-hero-sub">
+            <span class="episode-pill">🎬 EP1–EP6 劇場版視覺同步</span>
+            <span>📅 2027/01/21 ～ 01/27 ｜ 7 位遠征勇者 ＋ 6 位台灣應援團</span>
+          </div>
+        </div>
+      </div>
+
       <div class="sdv-box">
         <h2 class="section-title">
-          <span>🌾 關西冒險小鎮廣場</span>
+          <span>⚔️ 關西遠征・冒險者公會名冊</span>
           <span id="online-count-badge" class="wood-badge">🟢 1 / 13 人上線</span>
         </h2>
 
-        <!-- 上方：13 位像素小人與上線狀態 -->
+        <!-- 上方：13 位劇場版成員頭像與上線狀態 -->
         <div class="sprite-plaza">
           <div id="sprite-roster" class="sprite-roster"></div>
         </div>
@@ -155,7 +167,7 @@
             <div id="bag-progress-bar" class="sdv-bar-fill" style="width:0%"></div>
           </div>
 
-          <div class="sdv-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:#fff6db;">
+          <div class="sdv-card accent-gold-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <div style="font-size:16px;">
               ⚖️ 目前託運行李：<strong id="bag-weight-quick">0.0 / 23 kg</strong>
             </div>
@@ -184,7 +196,7 @@
           <span id="weight-updated-badge" class="wood-badge">尚未秤重</span>
         </h2>
 
-        <div id="weight-supporter-notice" class="sdv-card" style="display:none; background:#eaf5fc; border-color:var(--sky-blue);"></div>
+        <div id="weight-supporter-notice" class="sdv-card accent-cyan-card" style="display:none;"></div>
 
         <div id="weight-editor-grid" class="weight-grid">
           <!-- Checked Baggage -->
@@ -388,12 +400,12 @@
       <div class="sdv-box">
         <h2 class="section-title"><span>📜 2026/11 日本退稅新制＆航班</span></h2>
 
-        <div id="guide-taxfree-banner" class="sdv-card" style="background:#fff4cc; border-color:#cc8318; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div id="guide-taxfree-banner" class="sdv-card accent-gold-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <div style="font-size:16px;">🏷️ 你在寶箱登記了 <strong id="guide-taxfree-count">0 件</strong> 退稅商品</div>
           <button class="sdv-btn sdv-btn-gold sdv-btn-sm" onclick="switchTab('loot')">🧰 查看退稅戰利品</button>
         </div>
 
-        <div class="sdv-card" style="border-color: var(--crimson); background:#fff2ee;">
+        <div class="sdv-card accent-crimson-card">
           <strong style="color:var(--crimson-dark); font-size:17.5px;">⚠️ 1/27 關西機場退稅順序（千萬別先託運！）</strong>
           <ol style="margin:8px 0 0 0; padding-left:22px; font-size:16px;">
             <li style="margin-bottom:6px;"><b>先推行李去刷 KIOSK 退稅機台</b>：08:50 抵 T1 出境大廳，先掃護照 / Visit Japan Web QR Code。</li>
@@ -428,7 +440,7 @@
     <div class="hotbar-inner">
       <button class="nav-tab active" data-tab="party" onclick="switchTab('party')">
         <span class="slot-num">1</span>
-        <span class="icon">🧑‍🌾</span><span>隊伍</span>
+        <span class="icon">⚔️</span><span>隊伍</span>
       </button>
       <button class="nav-tab" data-tab="bag" onclick="switchTab('bag')">
         <span class="slot-num">2</span>
@@ -455,8 +467,8 @@
 
   <!-- Three.js (UMD Build) & Tavern Engine -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="trip-data.js?v=18"></script>
-  <script src="tavern.js?v=18"></script>
+  <script src="trip-data.js?v=19"></script>
+  <script src="tavern.js?v=19"></script>
 
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -688,7 +700,7 @@
         switchTab("party");
       }
       renderAll();
-      showToast(`🧑‍🌾 已切換冒險者為「${getMember(id).name}」`);
+      showToast(`⚔️ 已切換冒險者為「${getMember(id).name}」`);
     }
 
     function openTavernDialog(title, bodyHtml, actionsHtml) {
@@ -715,7 +727,7 @@
           <div style="margin-top:6px; color:var(--ink-muted);">${roleNote}</div>
         </div>`,
         `<button class="sdv-btn sdv-btn-gold" onclick="closeTavernDialog(); switchTab('quest')">📅 進入每日行程</button>
-         <button class="sdv-btn sdv-btn-green" onclick="closeTavernDialog(); switchTab('party')">🧑‍🌾 查看全員隊伍</button>
+         <button class="sdv-btn sdv-btn-green" onclick="closeTavernDialog(); switchTab('party')">⚔️ 查看全員隊伍</button>
          <button class="sdv-btn" onclick="closeTavernDialog()">留在酒館</button>`
       );
     };
@@ -723,7 +735,7 @@
     window.openFuturePortalDialog = function () {
       openTavernDialog(
         "<span>🧭 未來冒險傳送陣</span>",
-        `<div class="sdv-card" style="background:#edf7ff; border-color:var(--sky-blue);">
+        `<div class="sdv-card accent-cyan-card">
           <b>✨ 下一站要去哪裡冒險呢？</b><br/><br/>
           這座交誼廳傳送陣專門預留給未來的家族旅程！之後無論是：<br/>
           • 🗼 <b>東京近郊／迪士尼冒險</b><br/>
@@ -776,8 +788,8 @@
       const m = getMember(currentMemberId);
       const st = familyState[m.id];
       const hudImg = document.getElementById("hud-avatar");
-      if (hudImg.getAttribute("src") !== m.sprite) {
-        hudImg.src = m.sprite;
+      if (hudImg.getAttribute("src") !== m.avatar) {
+        hudImg.src = m.avatar;
       }
       hudImg.alt = m.name;
 
@@ -827,7 +839,7 @@
           ${!m.inOsakaTrip ? '<span class="supporter-corner">應援</span>' : ''}
           <div class="sprite-stage">
             <div class="sprite-shadow"></div>
-            <img class="sprite-walker" src="${m.sprite}" alt="${m.name}" />
+            <img class="sprite-walker" src="${m.avatar}" alt="${m.name}" />
           </div>
           <div class="sprite-name">${m.name}</div>
           <div class="presence-pill ${online ? 'online' : 'offline'}">
@@ -866,7 +878,7 @@
 
               <div class="dialogue-content">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span class="role-tag" style="background:#2f6c96;">🏠 ${activeM.role}</span>
+                  <span class="role-tag" style="background:rgba(56,189,248,0.2); border-color:rgba(56,189,248,0.55); color:#bae6fd;">🏠 ${activeM.role}</span>
                   <span class="wood-badge supporter">台灣本營應援團</span>
                   <span class="presence-pill ${activeOnline ? 'online' : 'offline'}" style="margin-top:0; font-size:13.5px; padding:2px 9px;">
                     <span class="presence-dot"></span>
@@ -876,7 +888,7 @@
 
                 <div class="dialogue-speech">${activeM.quote}</div>
 
-                <div class="sdv-subpanel" style="font-size:15px; background:#e7f3fc; border-color:var(--sky-blue);">
+                <div class="sdv-subpanel accent-cyan-card" style="font-size:15px;">
                   ℹ️ <b>身分說明：</b>本次未參與大阪行程，但可以在酒館一起逛街，並隨時瀏覽大阪團 7 人的每日行程、行李狀況、戰利品與即時定位！
                 </div>
               </div>
@@ -919,7 +931,7 @@
       const loc = activeSt.lastLocation;
       const locHtml = (loc && loc.lat && loc.lng)
         ? `
-          <div class="sdv-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0; background:#edf7fc; border-color:var(--sky-blue);">
+          <div class="sdv-card accent-cyan-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0;">
             <div>
               <strong style="color:var(--sky-dark);">📍 最後定位回報</strong>
               <div style="font-size:14.5px; color:var(--ink-main); margin-top:2px;">
@@ -938,10 +950,10 @@
 
       const captainBanner = activeM.isCaptain
         ? `
-          <div class="sdv-card" style="background:linear-gradient(180deg, #fff5cc 0%, #fce39a 100%); border-color:#c7810c; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="sdv-card accent-gold-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <div>
-              <strong style="color:#6e3c00; font-size:17px;">👑 隊長專屬權限已解鎖</strong>
-              <div style="font-size:14.5px; color:#5c3405;">一鍵檢查全團 7 人護照、VJW、行李重量與戰利品有沒有遺漏！</div>
+              <strong style="color:#fef08a; font-size:17px;">👑 隊長專屬權限已解鎖</strong>
+              <div style="font-size:14.5px; color:#fde68a;">一鍵檢查全團 7 人護照、VJW、行李重量與戰利品有沒有遺漏！</div>
             </div>
             <button class="sdv-btn sdv-btn-gold" onclick="switchTab('captain')">👑 開啟隊長總覽</button>
           </div>
@@ -1046,7 +1058,7 @@
         }).join("");
 
         supNotice.innerHTML = `
-          <div class="sdv-card" style="background:#eaf5fc; border-color:var(--sky-blue);">
+          <div class="sdv-card accent-cyan-card">
             <strong>🏠 您目前為「台灣本營應援團」</strong>
             <div style="font-size:15px; margin-top:4px; color:var(--ink-main);">本次無需準備大阪機票與行李，下方可以隨時查看遠征團 7 人的打包進度！</div>
           </div>
@@ -1127,8 +1139,6 @@
         document.getElementById("weight-updated-badge").textContent = "🏠 瀏覽模式";
         editorGrid.style.display = "none";
         supNotice.style.display = "block";
-        supNotice.style.background = "#eaf5fc";
-        supNotice.style.borderColor = "var(--sky-blue)";
         supNotice.innerHTML = `<b>🏠 台灣應援團瀏覽中：</b>下方可即時查看大阪遠征團 7 人各自的行李剩餘重量（想託買伴手禮的話，可以直接在下方寶箱登記「預計要買」喔！）。`;
       } else {
         supNotice.style.display = "none";
@@ -1457,7 +1467,7 @@
                   ${isBought ? '🏆' : '📝'} ${escapeHtml(item.name)}
                   ${qty > 1 ? `<span class="wood-badge" style="margin-left:4px;">×${qty}</span>` : ''}
                 </div>
-                <span class="mini-tag" style="${isBought ? 'background:#c8f0a4; border-color:#3a7a1d; color:#1d4a0b;' : 'background:#ffe8b3; border-color:#c47f16; color:#6b3c00;'}">
+                <span class="mini-tag ${isBought ? 'bought-pill' : 'planned-pill'}">
                   ${isBought ? '✅ 已買' : '⏳ 預計'}
                 </span>
               </div>
@@ -1498,7 +1508,7 @@
               <span style="font-size:14px; color:var(--ink-muted); font-weight:bold;">已買 ${bought.length} ／ 預計 ${planned.length}</span>
             </div>
             <div>
-              ${items.map(it => `<span class="mini-tag" style="display:inline-block; margin:2px 4px 3px 0; ${it.status === 'bought' ? 'background:#dff5c9; border-color:#4e9e2d;' : ''}">${it.status === 'bought' ? '✅' : '📝'} ${escapeHtml(it.name)}${(it.qty || 1) > 1 ? '×' + it.qty : ''}</span>`).join("")}
+              ${items.map(it => `<span class="mini-tag ${it.status === 'bought' ? 'bought-pill' : ''}" style="display:inline-block; margin:2px 4px 3px 0;">${it.status === 'bought' ? '✅' : '📝'} ${escapeHtml(it.name)}${(it.qty || 1) > 1 ? '×' + it.qty : ''}</span>`).join("")}
             </div>
           </div>
         `;
@@ -1639,7 +1649,7 @@
       let wishesHtml = "";
       if (r.supporterWishes.length > 0) {
         wishesHtml = `
-          <div class="sdv-card" style="background:#edf7ff; border-color:var(--sky-blue);">
+          <div class="sdv-card accent-cyan-card">
             <strong style="color:var(--sky-dark);">💌 台灣應援團託買許願提醒</strong>
             ${r.supporterWishes.map(w => `
               <div style="font-size:15px; margin-top:4px;">
@@ -1689,7 +1699,7 @@
           ? `<span class="ok-tag">✅ 行李清單全部打勾完成！</span>`
           : rep.missingItems.map(it => {
               const isCrit = CRITICAL_CHECK_IDS.includes(it.id);
-              return `<span class="missing-tag" style="${isCrit ? '' : 'background:#fff0cc; border-color:#c47f16; color:#6e3c00;'}">${isCrit ? '❗' : '⬜'} ${escapeHtml(it.text.split("（")[0])}</span>`;
+              return `<span class="missing-tag ${isCrit ? '' : 'soft-warn'}">${isCrit ? '❗' : '⬜'} ${escapeHtml(it.text.split("（")[0])}</span>`;
             }).join("");
 
         return `
@@ -1725,7 +1735,7 @@
               <div style="margin-top:3px;">${missingTags}</div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; color:var(--ink-muted); border-top:1px dashed rgba(120,62,18,0.3); padding-top:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; color:var(--ink-muted); border-top:1px dashed rgba(148,176,224,0.28); padding-top:7px;">
               <span>🧰 寶箱：已買 <b>${rep.boughtCount}</b> ／ 預計 <b>${rep.plannedCount}</b> ／ 退稅 <b style="color:var(--crimson);">${rep.taxFreeCount}</b> ／ ¥${rep.spentJpy.toLocaleString()}</span>
               ${rep.loc && rep.loc.lat ? `<a href="https://www.google.com/maps/search/?api=1&query=${rep.loc.lat},${rep.loc.lng}" target="_blank" style="color:var(--sky-dark); font-weight:bold;">📍 ${rep.loc.time} 定位</a>` : `<span>📍 尚未定位</span>`}
             </div>
@@ -1851,27 +1861,27 @@
           const groupMembers = (g.memberIds || []).map(mid => MEMBERS.find(m => m.id === mid)).filter(Boolean);
 
           const memberChipsHtml = groupMembers.map(gm => `
-            <span onclick="selectMember('${gm.id}')" title="點此切換角色為 ${gm.name}" style="display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 5px; border-radius:999px; background:${gm.id === member.id ? '#ffe082' : '#fff'}; border:2px solid ${gm.id === member.id ? '#b86f09' : 'rgba(120,62,18,0.35)'}; font-size:13.5px; font-weight:bold; color:var(--ink-title); cursor:pointer;">
-              <img src="${gm.sprite}" alt="${gm.name}" style="width:22px; height:22px; object-fit:contain; image-rendering:pixelated;" />
+            <span onclick="selectMember('${gm.id}')" title="點此切換角色為 ${gm.name}" class="split-member-chip ${gm.id === member.id ? 'is-me' : ''}">
+              <img src="${gm.avatar}" alt="${gm.name}" style="width:24px; height:24px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:1px solid rgba(245,196,81,0.5);" />
               <span>${gm.name}${gm.id === member.id ? ' (你)' : ''}</span>
             </span>
           `).join("");
 
           const stepsHtml = (g.steps || []).map(st => `
-            <div style="display:flex; align-items:flex-start; gap:8px; padding:6px 0; border-top:1px dashed rgba(120,62,18,0.22);">
-              <span class="time-badge" style="background:${g.color || 'var(--wood-dark)'}; flex-shrink:0; font-size:12.5px; padding:2px 7px;">${st.time}</span>
-              <div style="font-size:15px; color:var(--ink-main); line-height:1.5;">${st.desc}</div>
+            <div style="display:flex; align-items:flex-start; gap:8px; padding:7px 0; border-top:1px dashed rgba(148,176,224,0.22);">
+              <span class="time-badge" style="color:${g.color || 'var(--cyan)'}; background:rgba(9,14,28,0.75); border:1px solid ${g.color || 'rgba(56,232,255,0.45)'}; border-radius:6px; flex-shrink:0; font-size:12.5px; padding:2px 8px;">${st.time}</span>
+              <div style="font-size:15px; color:var(--ink-main); line-height:1.55;">${st.desc}</div>
             </div>
           `).join("");
 
           return `
-            <div class="sdv-card" style="background:${g.bg || '#fffdf5'}; border:2.5px solid ${isMyGroup ? (g.color || '#b86f09') : 'var(--wood-mid)'}; box-shadow:${isMyGroup ? '0 0 0 2px rgba(255,204,0,0.45)' : 'none'}; margin-bottom:10px; padding:12px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px;">
+            <div class="sdv-card" style="background:${g.bg || 'rgba(19,29,54,0.9)'}; border:1.5px solid ${isMyGroup ? (g.color || 'var(--gold)') : 'rgba(148,176,224,0.32)'}; box-shadow:${isMyGroup ? '0 0 18px rgba(245,196,81,0.22)' : 'none'}; margin-bottom:10px; padding:13px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
                 <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                   <strong style="font-size:17px; color:${g.color || 'var(--ink-title)'};">${g.name}</strong>
-                  ${isMyGroup ? '<span class="wood-badge" style="background:var(--leaf-green); font-size:12px;">⭐ 你的分組</span>' : ''}
+                  ${isMyGroup ? '<span class="wood-badge" style="background:rgba(34,197,94,0.24); border-color:#4ade80; color:#86efac; font-size:12px;">⭐ 你的分組</span>' : ''}
                 </div>
-                ${g.badge ? `<span class="wood-badge" style="background:${g.color || 'var(--wood-dark)'}; font-size:12px;">${g.badge}</span>` : ''}
+                ${g.badge ? `<span class="wood-badge" style="background:rgba(9,14,28,0.76); border-color:${g.color || 'var(--gold)'}; color:${g.color || '#fde68a'}; font-size:12px;">${g.badge}</span>` : ''}
               </div>
 
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
@@ -1879,7 +1889,7 @@
                 ${memberChipsHtml}
               </div>
 
-              ${g.summary ? `<div style="font-size:14.5px; font-weight:bold; color:var(--ink-title); background:rgba(255,255,255,0.75); padding:6px 9px; border-radius:6px; margin-bottom:6px;">🧭 ${g.summary}</div>` : ''}
+              ${g.summary ? `<div style="font-size:14.5px; font-weight:700; color:#f1f5f9; background:rgba(9,14,28,0.62); border:1px solid rgba(148,176,224,0.22); padding:7px 10px; border-radius:7px; margin-bottom:7px;">🧭 ${g.summary}</div>` : ''}
 
               <div>${stepsHtml}</div>
             </div>
@@ -1887,7 +1897,7 @@
         }).join("");
 
         branchHtml = `
-          <div class="sdv-subpanel" style="margin-top:12px; padding:12px; background:#fff8e4; border:2px solid var(--gold-deep);">
+          <div class="split-panel-shell">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:9px;">
               <div>
                 <strong style="font-size:17px; color:var(--ink-title);">🔀 分頭行程＆各組搭車對照模式</strong>
@@ -1906,7 +1916,7 @@
         if (member.inOsakaTrip && member[dayData.useBranch]) {
           branchHtml = `
             <div class="special-branch">
-              <img src="${member.sprite}" alt="${member.name}" style="width:52px; height:52px; object-fit:contain; image-rendering:pixelated; flex-shrink:0;" />
+              <img src="${member.avatar}" alt="${member.name}" style="width:52px; height:52px; object-fit:cover; object-position:50% 18%; border-radius:10px; border:1.5px solid var(--gold); flex-shrink:0;" />
               <div>
                 <div style="font-size:15px; color:var(--leaf-dark); font-weight:bold;">⭐ 【${member.name}】今日專屬分組路線：</div>
                 <div style="font-size:16px; margin-top:3px; color:var(--ink-main);">${member[dayData.useBranch]}</div>
@@ -1941,10 +1951,15 @@
         </div>
       ` : "";
 
+      const episodeBadgeHtml = dayData.episodeTag
+        ? `<div style="margin-bottom:8px;"><span class="episode-pill ${dayData.day === 7 ? 'mission-clear' : ''}">🎬 ${dayData.episodeTag}</span></div>`
+        : "";
+
       container.innerHTML = `
         <div class="sdv-card">
+          ${episodeBadgeHtml}
           <div style="font-size:15px; color:var(--sky-dark); font-weight:bold;">📅 2027/${dayData.date} ｜ 🏨 ${dayData.hotel}</div>
-          <h3 style="margin:5px 0 11px 0; font-size:19px; color:var(--ink-title);">${dayData.title}</h3>
+          <h3 style="margin:5px 0 11px 0; font-size:19px; color:var(--ink-title); font-family:'Noto Serif TC', serif;">${dayData.title}</h3>
 
           <div class="equip-box">
             <h4>🎒 今日必帶裝備＆重要票券</h4>
@@ -2024,7 +2039,7 @@
       openTavernDialog(
         `<span>🚕 日本計程車／問路大字卡</span>`,
         `<div class="sdv-card" style="background:#fffdf5; border:2.5px solid var(--crimson); padding:16px; text-align:left;">
-          <div style="font-size:15px; color:var(--crimson-dark); font-weight:bold; margin-bottom:8px;">運転手さんへ（給司機看）：ここまでお願いします</div>
+          <div style="font-size:15px; color:#b91c1c; font-weight:bold; margin-bottom:8px;">運転手さんへ（給司機看）：ここまでお願いします</div>
           <div style="font-size:23px; font-weight:bold; color:#111; line-height:1.4; margin-bottom:8px;">${escapeHtml(p.jpName || p.title)}</div>
           <div style="font-size:18px; color:#222; line-height:1.5; margin-bottom:6px;">📍 ${escapeHtml(p.jpAddr || '')}</div>
           ${p.tel ? `<div style="font-size:17px; color:#333;">📞 TEL：<b>${escapeHtml(p.tel)}</b></div>` : ''}
