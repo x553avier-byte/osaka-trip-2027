@@ -283,12 +283,11 @@ window.TRIP_CONFIG = {
     {
       day: 1,
       date: "1/21 (四)",
-      episodeTag: "EP1｜冒險者公會・大阪討伐令",
       title: "高雄出發 ➔ 關西機場 ➔ 入住日本橋",
       hotel: "日本橋 ASOBO 公寓（〒556-0005 日本橋 3-1-17）",
       items: ["🛂 護照", "📱 Visit Japan Web QR Code", "✈️ 華航 CI176 登機證", "💳 ICOCA / 西瓜卡"],
       photo: "avatars/day1_group.jpg?v=19",
-      photoCaption: "🎬 《2027 大阪家族旅遊劇場版》7 位勇者標準定裝大合照！",
+      photoCaption: "✈️ 2027 大阪家族旅遊・7 人出發大合照！",
       events: [
         { time: "12:25 - 12:55", desc: "高雄小港機場 (KHH 國際航廈 I) 華航櫃檯報到託運（每人 1 件 23kg）" },
         { time: "15:25 ➔ 19:10", desc: "搭乘中華航空 CI176 直飛大阪關西機場 (KIX 第 1 航廈)" },
@@ -299,7 +298,6 @@ window.TRIP_CONFIG = {
     {
       day: 2,
       date: "1/22 (五)",
-      episodeTag: "EP2–EP3｜難波神社與道頓堀激戰",
       title: "八阪神社 ➔ 黑門市場 ➔ 魔物獵人 ➔ 寶可夢 DX",
       hotel: "日本橋 ASOBO 公寓",
       items: ["🛂 護照（滿 ¥5,500 退稅用）", "💴 日圓現金（黑門市場小吃）", "📱 魔物獵人餐廳訂位紀錄", "🛍️ 環保購物袋"],
@@ -315,7 +313,6 @@ window.TRIP_CONFIG = {
     {
       day: 3,
       date: "1/23 (六)",
-      episodeTag: "EP4｜京都奈良百鬼行・若草山燒山祭",
       title: "京都奈良包車一日遊・若草山燒山祭 🎆（09:00 出發｜已買妥 Klook 10人座包車）",
       hotel: "日本橋 ASOBO 公寓",
       items: ["🚐 Klook 包車憑證 KLK6832233516", "🍱 土井活鰻 11:30 訂位(4人+3人)", "💴 超時費現金 ¥10,000（¥5,000/h × 2h 付司機）", "🧥 最強保暖衣物＋暖暖包（晚上奈良極冷）", "🔋 行動電源"],
@@ -332,7 +329,6 @@ window.TRIP_CONFIG = {
     {
       day: 4,
       date: "1/24 (日)",
-      episodeTag: "EP5｜勝尾寺達摩・錦市場與戰術整備",
       title: "早鳥分頭行動（勝尾寺達摩 ／ 京都吉伊卡哇蛋糕）➔ 12:15 梅田百貨會合",
       hotel: "日本橋 ASOBO 公寓",
       useBranch: "day4Group",
@@ -391,7 +387,6 @@ window.TRIP_CONFIG = {
     {
       day: 5,
       date: "1/25 (一)",
-      episodeTag: "EP6｜USJ 環球影城終極決戰 × 嵐山秘境",
       title: "分頭行動：A組 6 人日本環球影城 (USJ 快通 5) ／ B組 劉慶華京都嵐山＆貴船＆三千院小團！",
       hotel: "日本橋 ASOBO 公寓",
       useBranch: "day5Group",
@@ -442,7 +437,6 @@ window.TRIP_CONFIG = {
     {
       day: 6,
       date: "1/26 (二)",
-      episodeTag: "EP6 後日談｜臨空城海景溫泉與古墳探險",
       title: "退房早午餐 ➔ 臨空城飯店放行李 ➔ 三路分頭解散 ➔ 海景溫泉",
       hotel: "臨空城 海茵娜溫泉度假村（〒598-0048）",
       useBranch: "day6Group",
@@ -503,7 +497,6 @@ window.TRIP_CONFIG = {
     {
       day: 7,
       date: "1/27 (三)",
-      episodeTag: "MISSION CLEAR!｜退稅通關・平安返台",
       title: "關西機場先刷 KIOSK 退稅機台 ➔ 平安返台",
       hotel: "溫暖的家 🇹🇼",
       items: ["🛂 護照", "📱 Visit Japan Web 退稅 QR Code", "🛍️ 所有未拆封退稅商品（先隨身推去刷機台）", "✈️ 華航電子登機證"],
